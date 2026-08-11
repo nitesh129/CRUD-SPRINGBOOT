@@ -1,17 +1,11 @@
 package in.wizardarmy.crudspringboot.Repository;
 
 import in.wizardarmy.crudspringboot.Entity.Student;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
-@Component
-public class StudentRepository {
-
-    public Student savestudent(Student studentinfo) {
-        // save to db
-         Student s1 =  new Student();
-         s1.setId(4);
-         s1.setAge(23);
-         s1.setName("MIkku");
-         return s1;
-    }
-}
+@Repository
+public interface StudentRepository extends JpaRepository<Student, Long> {
+      // <> -> kiski repository and primary key ka type
+  }
