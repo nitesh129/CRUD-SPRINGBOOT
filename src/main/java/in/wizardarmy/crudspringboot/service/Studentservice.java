@@ -27,18 +27,21 @@ public class Studentservice {
         return studentrespone;
     }
 
-    public Student getstudent(Long Id){
-        Student studentrespone =  studentRepository.findById(Id).orElse(null);
-        return studentrespone;
+    public Student findbyIdAndDeletedIsFalse(Long Id){
+        Optional<Student> studentrespone =   studentRepository.findByIdAndDeletedIsFalse(Id);
+        if(studentrespone.isPresent()){
+            return studentrespone.get();
+        }
+        return null;
     }
 
-    public List<Student> GetAllStudent(){
-        return studentRepository.findAll();
+    public List<Student> FindAllAndDeltedFalse(){
+        return studentRepository.findByDeletedIsFalse();
     }
 
 
     public Student updatestudent(Long id, Student studentreq){
-        Optional<Student> existingStudent = studentRepository.findById(id);
+        Optional<Student> existingStudent = studentRepository.findByIdAndDeletedIsFalse(id);
         if(existingStudent.isEmpty()){
             return null;
         }
@@ -48,6 +51,7 @@ public class Studentservice {
         studenttosave.setEmail(studentreq.getEmail());
         studenttosave.setRollNo(studentreq.getRollNo());
         studenttosave.setSubject(studentreq.getSubject());
+        studenttosave.setDeleted(false);
         return studentRepository.save(studenttosave);
 
     }
@@ -58,6 +62,22 @@ public class Studentservice {
             return true;
         }
         return false;
+    }
+
+    public Boolean softdeletestudent(Long id){
+         // get
+        // mark deleted = 1
+        // saave
+
+       Optional<Student> studentOptional = studentRepository.findByIdAndDeletedIsFalse(id);
+       if(studentOptional.isEmpty()){
+           return false;
+       }
+       Student Updatestudent =  studentOptional.get();
+       Updatestudent.setDeleted(true);
+
+       studentRepository.save(Updatestudent);
+       return true;
     }
 
 }
